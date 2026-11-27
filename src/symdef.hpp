@@ -1,4 +1,4 @@
-/** X(input, entry, type, binary_priority, assoc)
+/** X(input, entry, type, binary_priority, rassoc)
  * type : deli : deliminated (for structural)
  *       bin  : binary (a * b)
  *       pre  : prefix (*a)

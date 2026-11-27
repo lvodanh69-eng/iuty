@@ -19,7 +19,7 @@ namespace iuty {
 		}
 
 		bool is_end() {
-			return _input == nullptr || _current >= _length;
+			return _current >= _length;
 		}
 		char current() {
 			return is_end() ? '\0' : _input[_current];
@@ -31,7 +31,7 @@ namespace iuty {
 			}
 		}
 		char peek(std::size_t index = 1) {
-			return _current + index >= _length ? '\0' : _input[_current];
+			return _current + index >= _length ? '\0' : _input[_current + index];
 		}
 	};
 }

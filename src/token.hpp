@@ -16,7 +16,7 @@ namespace iuty {
 		
 		static constexpr uint8_t rassoc_pack = 0b10000000;
 		static constexpr uint8_t priority_pack = 0b01111111;
-		static constexpr uint8_t pack(bool rassoc, uint8_t priority) {
+		static constexpr uint8_t pack(uint8_t priority, bool rassoc) {
     	return (rassoc ? rassoc_pack : 0) | (priority & priority_pack);
 		}
 		
@@ -34,7 +34,7 @@ namespace iuty {
 	
 	constexpr symbol_t symbols[] = {
 		{ nullptr, symbol_UNDEFINED, 0 },
-		#define X(input, entry, type, rassoc, priority) { input, symbol_##entry, symbol_t::pack(rassoc, priority) },
+		#define X(input, entry, type, rassoc, priority) { input, symbol_##entry, symbol_t::pack(priority, rassoc) },
 		SYMBOL_DEF
 		#undef X
 	};
