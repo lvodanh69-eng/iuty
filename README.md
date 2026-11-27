@@ -1,1 +1,1 @@
-# iuty - my dream scripting language
+# iuty - just a scripting language
