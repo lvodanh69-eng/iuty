@@ -9,5 +9,5 @@
 - lexer(source) -> (tokens)
 - parser(tokens) -> (ast)
 - checking(ast)
-- compiler(ast) -> (bytecodes)
+- compiler(ast) -> (runtime IR)
 - VM execute(runtime IR)
