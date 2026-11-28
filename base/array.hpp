@@ -28,21 +28,21 @@ namespace iutyb {
     public:
     vector(): data(new T[4]), count(0), capacity(4) {}
     vector(const vector&) = delete;
-    vector(vector&& temp) noexcept: data(temp.data), count(temp.count), capacity(temp.capacity) {
-      temp.data = nullptr;
-      temp.count = 0;
-      temp.capacity = 0;
+    vector(vector&& other) noexcept: data(other.data), count(other.count), capacity(other.capacity) {
+      other.data = nullptr;
+      other.count = 0;
+      other.capacity = 0;
     }
     vector& operator=(const vector&) = delete;
-    vector& operator=(vector&& temp) noexcept {
-      if (this == &temp) return *this;
+    vector& operator=(vector&& other) noexcept {
+      if (this == &other) return *this;
       delete[] data;
-      data = temp.data;
-      count = temp.count;
-      capacity = temp.capacity;
-      temp.data = nullptr;
-      temp.count = 0;
-      temp.capacity = 0;
+      data = other.data;
+      count = other.count;
+      capacity = other.capacity;
+      other.data = nullptr;
+      other.count = 0;
+      other.capacity = 0;
       return *this;
     }
     ~vector() {
@@ -67,20 +67,14 @@ namespace iutyb {
     std::size_t getCapacity() const {
       return capacity;
     }
-    bool is_empty() const {
+    bool isEmpty() const {
       return count == 0;
     }
-    bool is_full() const {
+    bool isFull() const {
       return count >= capacity;
     }
     void clear() {
       count = 0;
-    }
-    void free() {
-      delete[] data;
-      data = nullptr;
-      count = 0;
-      capacity = 0;
     }
   };
 }

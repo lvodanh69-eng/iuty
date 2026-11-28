@@ -3,7 +3,7 @@
 #include <cstdint>
 
 #define TOKENS \
-X(EOF) \
+X(EndOfInput) \
 X(Symbol) \
 X(Identifier) \
 X(Number) \
@@ -29,7 +29,6 @@ namespace iutyi {
 		}
 		return "NONE";
 	}
-	
-} // namespace iutyi
+}
 
 #undef TOKENS
