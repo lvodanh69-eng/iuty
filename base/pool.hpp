@@ -4,6 +4,7 @@
 #include "map.hpp"
 #include <cstddef>
 #include <utility>
+#include <stdexcept>
 
 namespace iutyb {
   template<typename T>
@@ -48,11 +49,6 @@ namespace iutyb {
       }
 
       const T& operator[](std::size_t idx) const {
-        return data[idx];
-      }
-
-      const T& at(std::size_t idx) const {
-        if (idx >= data.getSize()) throw 1;
         return data[idx];
       }
 

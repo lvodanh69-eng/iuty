@@ -148,14 +148,6 @@ namespace iutyb {
 				return node->value;
 			}
 
-			V& at(const K& key) {
-				Node* node = findNode(key);
-
-				if (!node) throw 1;
-
-				return node->value;
-			}
-
 			const V& at(const K& key) const {
 				Node* node = findNode(key);
 
