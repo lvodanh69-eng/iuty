@@ -1,34 +1,29 @@
+
 #pragma once
 #include <cstddef>
 #include <cstdint>
 
-#define TOKENS \
-X(EndOfInput) \
-X(Symbol) \
-X(Identifier) \
-X(Number) \
-X(String)
-
 namespace iutyi {
-	enum class TokenKind: std::uint8_t {
+	enum class TokenKind : std::uint8_t {
 		#define X(k) k,
-		TOKENS
+		#include "token.def"
 		#undef X
 	};
+
 	struct Token {
-		std::size_t start;
-		std::size_t payload;
 		TokenKind kind;
+		std::size_t start;
+		std::size_t value;
 	};
 
-	const char* tokenKindString(TokenKind input) {
+	inline const char* tokenKindString(TokenKind input) {
 		switch (input) {
-			#define X(k) case TokenKind::k: return #k;
-			TOKENS
+			#define X(k) \
+				case TokenKind::k: return #k;
+			#include "token.def"
 			#undef X
 		}
+
 		return "NONE";
 	}
 }
-
-#undef TOKENS

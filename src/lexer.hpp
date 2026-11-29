@@ -1,40 +1,49 @@
+
 #pragma once
-#include "../base/array.hpp"
-#include "../base/string.hpp"
-#include "symbol.hpp"
+#include "../base/vector.hpp"
+#include "../base/pool.hpp"
 #include "token.hpp"
 #include <cstddef>
 #include <cstring>
 #include <utility>
 
 namespace iutyi {
+  struct Lexer {
+    private:
+      const char* source;
+      std::size_t current;
+      std::size_t length;
+      Pool<std::size_t, const char*> pool;
+      Vector<std::size_t> newlines;
+      Vector<Token> tokens;
+    
+    public:
+      Lexer() = delete;
+      Lexer(const char* source) noexcept:
+        source(source),
+        current(0),
+        length(std::strlen(source)) {}
+      Lexer(const Lexer& other) noexcept:
+        source(other.source),
+        current(other.current),
+        length(other.length) {}
+      Lexer& operator=(const Lexer& other) = default;
 
-struct Lexer {
-private:
-    iutyb::StringOwned source;
-    std::size_t current;
-    std::size_t length;
-    iutyb::vector<iutyi::Token> tokens;
-
-public:
-    explicit Lexer(iutyb::StringOwned input): source(std::move(input)), current(0), length(source.getLength()) {}
-    explicit Lexer(const char* input): Lexer(iutyb::StringOwned(input)) {}
-    Lexer(const Lexer&) = delete;
-    Lexer& operator=(const Lexer&) = delete;
-    Lexer(Lexer&& other) noexcept: source(std::move(other.source)), current(other.current), length(other.length), tokens(std::move(other.tokens)) {
-      other.current = 0;
-      other.length = 0;
-    }
-    Lexer& operator=(Lexer&& other) noexcept {
-      if (this != &other) {
-        source = std::move(other.source);
-        current = other.current;
-        length = other.length;
-        tokens = std::move(other.tokens);
-        other.current = 0;
-        other.length = 0;
+      void advance(std::size_t index = 1) {
+        while (!isEnd() && index) {
+          if (peek(0) == '\n')
+            newlines.push(current);
+          ++current;
+          --index;
+        }
       }
-      return *this;
-    }
+      char peek(const std::size_t input = 0) const {
+        const std::size_t index = current + input;
+        if (index >= length) return '\0';
+        return source[index];
+      }
+      void addToken(TokenKind kind, std::size_t start, std::size_t value) {
+        Pool.intern({kind, start, value});
+      }
   };
 }
