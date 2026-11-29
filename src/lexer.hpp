@@ -13,7 +13,7 @@ namespace iutyi {
       const char* source;
       std::size_t current;
       std::size_t length;
-      Pool<std::size_t, const char*> pool;
+      Pool<const char*> pool;
       Vector<std::size_t> newlines;
       Vector<Token> tokens;
     
@@ -43,7 +43,7 @@ namespace iutyi {
         return source[index];
       }
       void addToken(TokenKind kind, std::size_t start, std::size_t value) {
-        Pool.intern({kind, start, value});
+        tokens.push({kind, start, value});
       }
   };
 }
