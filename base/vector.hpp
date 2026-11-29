@@ -9,7 +9,7 @@ namespace iutyb {
 	struct Vector { // push-only Vector
 		private:
 			T* data;
-			std::size_t count;
+			std::size_t length;
 			std::size_t capacity;
 
 			void grow() {
@@ -17,7 +17,7 @@ namespace iutyb {
 					capacity == 0 ? 4 : capacity * 2;
 				T* newData = new T[newCapacity];
 
-				for (std::size_t i = 0; i < count; i++) {
+				for (std::size_t i = 0; i < length; i++) {
 					newData[i] = std::move(data[i]);
 				}
 
@@ -26,19 +26,18 @@ namespace iutyb {
 				capacity = newCapacity;
 			}
 			void mayGrow() {
-				if (count >= capacity) grow();
+				if (length >= capacity) grow();
 			}
 
 		public:
-			Vector(): data(new T[4]), count(0), capacity(4) {}
+			Vector(): data(new T[4]), length(0), capacity(4) {}
 			Vector(const Vector&) = delete;
-
 			Vector(Vector&& other) noexcept: 
         data(other.data),
-				count(other.count),
+				length(other.length),
 				capacity(other.capacity) {
 				other.data = nullptr;
-				other.count = 0;
+				other.length = 0;
 				other.capacity = 0;
 			}
 
@@ -48,11 +47,11 @@ namespace iutyb {
 
 				delete[] data;
 				data = other.data;
-				count = other.count;
+				length = other.length;
 				capacity = other.capacity;
 
 				other.data = nullptr;
-				other.count = 0;
+				other.length = 0;
 				other.capacity = 0;
 
 				return *this;
@@ -68,29 +67,29 @@ namespace iutyb {
 
 			void push(const T& value) {
 				mayGrow();
-				data[count++] = value;
+				data[length++] = value;
 			}
 			void push(T&& value) {
 				mayGrow();
-				data[count++] = std::move(value);
+				data[length++] = std::move(value);
 			}
 
-			std::size_t getSize() const {
-				return count;
+			std::size_t getLength() const {
+				return length;
 			}
 			std::size_t getCapacity() const {
 				return capacity;
 			}
 
 			bool isEmpty() const {
-				return count == 0;
+				return length == 0;
 			}
 			bool isFull() const {
-				return count >= capacity;
+				return length >= capacity;
 			}
 
 			void clear() {
-				count = 0;
+				length = 0;
 			}
 	};
 }
